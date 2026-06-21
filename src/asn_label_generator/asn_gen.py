@@ -14,8 +14,7 @@ from reportlab_qrcode import QRCodeImage
 
 from clize import run
 
-import AveryLabels
-from AveryLabels import labelInfo
+from asn_label_generator.AveryLabels import labelInfo,AveryLabel
 
 
 PROJECT_HOMEPAGE = "https://github.com/aborelis/ASN-Label-Generator"
@@ -222,7 +221,7 @@ def generate(
 
     context = LabelContext(parm)
 
-    label = AveryLabels.AveryLabel(context.labeltype, (context.page_offset_x, context.page_offset_y))
+    label = AveryLabel(context.labeltype, (context.page_offset_x, context.page_offset_y))
 
     label.debug = context.debug
 
