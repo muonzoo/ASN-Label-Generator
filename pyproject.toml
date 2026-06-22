@@ -1,11 +1,21 @@
 [project]
 name = "asn-label-generator"
-version = "0.1.0"
+version = "0.1.1"
 description = "This is a tool to create ASN Labels to use for document management systems such as [Paperless-ngx](https://docs.paperless-ngx.com/). The [recommended workflow](https://docs.paperless-ngx.com/usage/#usage-recommended-workflow) of Paperless-ngx uses QR codes for ASN (archive serial number) labels."
 readme = "README.md"
 requires-python = ">=3.11"
+
 dependencies = [
     "clize>=5.0.2",
     "reportlab>=5.0.0",
     "reportlab-qrcode>=0.1.6",
 ]
+
+[tool.uv]
+package = true
+
+[project.urls]
+Homepage = "https://github.com/aborelis/ASN-Label-Generator"
+
+[project.scripts]
+asn-gen = "asn_label_generator.asn_gen:main"
